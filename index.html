@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منشئ بروبمتات مادة المعلوماتية – المنهاج الجزائري</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap');
+:root{
+  --green:#1B5E20; --green2:#2E7D32; --green-lt:#E8F5E9; --green-mid:#C8E6C9;
+  --white:#FFFFFF; --paper:#F1F8F1; --mid:#DDE8DC;
+  --ink:#0D1F0D; --muted:#546E54;
+  --gold:#F57F17; --gold-lt:#FFF8E1;
+  --red:#B71C1C; --red-lt:#FFEBEE;
+  --blue:#1565C0; --blue-lt:#E3F2FD;
+  --shadow:0 2px 16px rgba(27,94,32,0.10);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',sans-serif;background:var(--paper);color:var(--ink);direction:rtl;min-height:100vh;}
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,var(--green) 0%,var(--green2) 100%);
+  color:white;padding:0 1.5rem;height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 3px 16px rgba(0,0,0,.25);
+}
+.logo{display:flex;align-items:center;gap:.6rem;font-size:1.05rem;font-weight:900;}
+.logo-icon{width:40px;height:40px;background:rgba(255,255,255,.18);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:1.5px solid rgba(255,255,255,.3);}
+.flag{font-size:.85rem;display:flex;align-items:center;gap:.4rem;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  padding:.3rem .8rem;border-radius:99px;}
+
+/* LAYOUT */
+.container{max-width:1200px;margin:0 auto;padding:1.5rem;}
+.hero{text-align:center;padding:1.8rem 0 1.5rem;}
+.hero h1{font-size:clamp(1.4rem,3.5vw,2.1rem);font-weight:900;line-height:1.25;margin-bottom:.4rem;}
+.hero h1 span{color:var(--green2);}
+.hero p{color:var(--muted);font-size:.9rem;}
+
+.steps-bar{display:flex;gap:.4rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap;}
+.step-btn{
+  display:flex;align-items:center;gap:.35rem;
+  padding:.45rem 1rem;border-radius:99px;border:2px solid var(--mid);
+  font-family:'Cairo',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;
+  background:white;color:var(--muted);transition:all .2s;
+}
+.step-btn.active{background:var(--green2);border-color:var(--green2);color:white;}
+.step-btn .num{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--mid);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:900;transition:all .2s;
+}
+.step-btn.active .num{background:rgba(255,255,255,.3);color:white;}
+.step-btn.done{border-color:var(--green-mid);background:var(--green-lt);color:var(--green);}
+.step-btn.done .num{background:var(--green);color:white;}
+
+/* PANELS */
+.panel{display:none;}
+.panel.active{display:block;}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+@media(max-width:800px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+/* CARD */
+.card{background:white;border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:1.2rem;}
+.card-head{
+  padding:.85rem 1.2rem;border-bottom:2px solid var(--mid);
+  display:flex;align-items:center;gap:.5rem;
+  font-weight:700;font-size:.92rem;
+  background:linear-gradient(to left,var(--paper),white);
+}
+.chip{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.chip-g{background:var(--green-lt);color:var(--green);}
+.chip-b{background:var(--blue-lt);color:var(--blue);}
+.chip-gold{background:var(--gold-lt);color:var(--gold);}
+.chip-r{background:var(--red-lt);color:var(--red);}
+.card-body{padding:1.1rem 1.2rem;}
+
+/* FORM */
+.field{margin-bottom:.9rem;}
+label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem;letter-spacing:.02em;}
+input[type=text],select,textarea{
+  width:100%;padding:.5rem .8rem;border:1.5px solid var(--mid);border-radius:9px;
+  font-family:'Cairo',sans-serif;font-size:.88rem;color:var(--ink);
+  background:var(--paper);transition:border-color .2s,box-shadow .2s;outline:none;direction:rtl;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--green2);box-shadow:0 0 0 3px rgba(46,125,50,.12);background:white;
+}
+textarea{resize:vertical;min-height:75px;}
+
+/* PILLS */
+.pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.2rem;}
+.pill{
+  padding:.3rem .75rem;border-radius:99px;border:1.5px solid var(--mid);
+  font-size:.78rem;font-weight:600;cursor:pointer;transition:all .18s;
+  background:white;color:var(--muted);user-select:none;
+}
+.pill:hover{border-color:var(--green2);color:var(--green2);}
+.pill.on{background:var(--green2);border-color:var(--green2);color:white;}
+.pill.on-gold{background:var(--gold);border-color:var(--gold);color:white;}
+.pill.on-blue{background:var(--blue);border-color:var(--blue);color:white;}
+
+/* LEVEL SELECT — visual cards */
+.level-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.2rem;}
+.lcard{
+  border:2px solid var(--mid);border-radius:10px;padding:.6rem .5rem;text-align:center;
+  cursor:pointer;transition:all .2s;background:white;
+}
+.lcard:hover{border-color:var(--green2);}
+.lcard.sel{border-color:var(--green2);background:var(--green-lt);}
+.lcard .lc-icon{font-size:1.4rem;margin-bottom:.2rem;}
+.lcard .lc-label{font-size:.75rem;font-weight:700;color:var(--muted);}
+.lcard.sel .lc-label{color:var(--green);}
+
+/* TOPIC SELECTOR */
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.3rem;}
+.tcard{
+  border:1.5px solid var(--mid);border-radius:10px;padding:.65rem .8rem;
+  cursor:pointer;transition:all .18s;background:white;display:flex;align-items:flex-start;gap:.5rem;
+}
+.tcard:hover{border-color:var(--green2);background:var(--green-lt);}
+.tcard.sel{border-color:var(--green2);background:var(--green-lt);}
+.tcard .ti{font-size:1rem;flex-shrink:0;margin-top:.05rem;}
+.tcard .tinfo .tname{font-size:.82rem;font-weight:700;color:var(--ink);}
+.tcard .tinfo .tmeta{font-size:.7rem;color:var(--muted);margin-top:.1rem;}
+.tcard.sel .tinfo .tname{color:var(--green);}
+
+/* COMPETENCY BOX */
+.comp-box{
+  background:var(--green-lt);border:1.5px solid var(--green-mid);
+  border-radius:10px;padding:.8rem 1rem;margin-top:.5rem;
+}
+.comp-box .comp-label{font-size:.72rem;font-weight:700;color:var(--green);letter-spacing:.04em;margin-bottom:.25rem;}
+.comp-box .comp-text{font-size:.85rem;color:var(--ink);line-height:1.6;}
+
+/* NAV BUTTONS */
+.nav-row{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--mid);}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.55rem 1.3rem;border-radius:10px;font-family:'Cairo',sans-serif;
+  font-size:.88rem;font-weight:700;cursor:pointer;border:none;transition:all .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--green),var(--green2));color:white;
+  box-shadow:0 4px 12px rgba(46,125,50,.3);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(46,125,50,.38);}
+.btn-secondary{background:var(--mid);color:var(--ink);}
+.btn-secondary:hover{background:#C5D5C4;}
+.btn-gold{background:var(--gold);color:white;}
+.btn-outline{background:white;border:2px solid var(--green2);color:var(--green2);}
+
+/* OUTPUT */
+#out-box{
+  background:var(--ink);color:#D4EDDA;border-radius:12px;
+  padding:1.2rem 1.4rem;font-family:'Tajawal',sans-serif;font-size:.9rem;
+  line-height:1.9;white-space:pre-wrap;min-height:200px;
+}
+.out-actions{display:flex;gap:.6rem;margin-top:.8rem;flex-wrap:wrap;}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:1.5rem;left:50%;
+  transform:translateX(-50%) translateY(60px);
+  background:var(--ink);color:white;padding:.7rem 1.5rem;
+  border-radius:10px;font-size:.85rem;font-weight:600;
+  opacity:0;transition:all .3s;z-index:999;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* MODAL */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:1rem;}
+.modal-ov.open{display:flex;}
+.modal{background:white;border-radius:18px;max-width:700px;width:100%;max-height:88vh;overflow-y:auto;
+  box-shadow:0 20px 60px rgba(0,0,0,.25);}
+.modal-head{padding:1rem 1.4rem;border-bottom:1px solid var(--mid);display:flex;justify-content:space-between;align-items:center;
+  font-weight:700;font-size:1rem;position:sticky;top:0;background:white;z-index:1;}
+.modal-close{width:30px;height:30px;border-radius:7px;border:none;background:var(--mid);cursor:pointer;font-size:.9rem;}
+.modal-body{padding:1.4rem;}
+.ai-result{background:var(--paper);border-radius:10px;padding:1rem 1.2rem;font-size:.9rem;line-height:1.9;
+  white-space:pre-wrap;max-height:420px;overflow-y:auto;}
+.loading-dots span{animation:blink 1.2s infinite;}
+.loading-dots span:nth-child(2){animation-delay:.2s;}
+.loading-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes blink{0%,80%,100%{opacity:.15}40%{opacity:1}}
+
+/* PROGRESS */
+.progress-bar{height:4px;background:var(--mid);border-radius:99px;margin-bottom:1.2rem;}
+.progress-fill{height:100%;background:linear-gradient(to left,var(--green),var(--green2));border-radius:99px;transition:width .4s;}
+
+/* SECTION LABEL */
+.slabel{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+
+/* SYLLABUS BADGE */
+.syll-badge{
+  display:inline-flex;align-items:center;gap:.3rem;
+  background:var(--gold-lt);border:1px solid #FFD54F;
+  border-radius:8px;padding:.25rem .6rem;
+  font-size:.72rem;font-weight:700;color:var(--gold);
+}
+
+/* ── AI TOOLS ── */
+.ai-tools-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.7rem;
+}
+@media(max-width:640px){.ai-tools-grid{grid-template-columns:1fr;}}
+
+.ai-tool-card{
+  background:#1e293b;
+  border:1.5px solid rgba(255,255,255,.08);
+  border-radius:12px;
+  padding:.75rem 1rem;
+  display:flex;align-items:center;gap:.7rem;
+  cursor:pointer;
+  transition:all .2s;
+  position:relative;
+}
+.ai-tool-card:hover{
+  border-color:rgba(255,255,255,.25);
+  background:#253347;
+  transform:translateY(-1px);
+  box-shadow:0 4px 20px rgba(0,0,0,.4);
+}
+.ai-tool-logo{
+  width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.ai-tool-info{flex:1;min-width:0;}
+.ai-tool-name{font-size:.88rem;font-weight:700;color:#F1F5F9;margin-bottom:.15rem;}
+.ai-tool-desc{font-size:.72rem;color:#94A3B8;line-height:1.4;}
+.ai-tool-tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.25rem;}
+.aitag{
+  font-size:.65rem;font-weight:700;padding:.1rem .4rem;
+  border-radius:4px;
+}
+.aitag-green{background:rgba(16,185,129,.15);color:#34D399;border:1px solid rgba(16,185,129,.25);}
+.aitag-blue{background:rgba(59,130,246,.15);color:#93C5FD;border:1px solid rgba(59,130,246,.25);}
+.aitag-gold{background:rgba(245,158,11,.15);color:#FCD34D;border:1px solid rgba(245,158,11,.25);}
+.aitag-red{background:rgba(239,68,68,.15);color:#FCA5A5;border:1px solid rgba(239,68,68,.25);}
+
+.ai-open-btn{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  color:#CBD5E1;
+  border-radius:7px;padding:.35rem .7rem;
+  font-family:'Cairo',sans-serif;font-size:.75rem;font-weight:700;
+  cursor:pointer;transition:all .18s;white-space:nowrap;flex-shrink:0;
+}
+.ai-open-btn:hover{background:rgba(255,255,255,.14);color:white;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">💻</div>
+    منشئ بروبمتات المعلوماتية — المنهاج الجزائري
+  </div>
+  <div class="flag">🇩🇿 وزارة التربية الوطنية</div>
+</header>
+
+<div class="toast" id="toast"></div>
+
+<!-- MODAL AI -->
+<div class="modal-ov" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <span>🤖 تجربة البروبمت مع Claude</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:.8rem;">نتيجة تجريب البروبمت على نموذج Claude:</p>
+      <div class="ai-result" id="ai-result"><span style="color:#9CA3AF">جارٍ التوليد...</span></div>
+      <div style="display:flex;gap:.6rem;margin-top:1rem;">
+        <button class="btn btn-primary" onclick="closeModal()">✔ ممتاز</button>
+        <button class="btn btn-secondary" onclick="closeModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="hero">
+    <h1>بروبمت درس <span>معلوماتية</span> احترافي<br>وفق المنهاج الجزائري الرسمي</h1>
+    <p>خطوات موجّهة — مواضيع من البرنامج الرسمي — كفاءات وأهداف جاهزة</p>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar"><div class="progress-fill" id="prog" style="width:25%"></div></div>
+
+  <!-- STEP TABS -->
+  <div class="steps-bar">
+    <button class="step-btn active" id="tab1" onclick="goStep(1)"><span class="num">1</span>الطور والسنة</button>
+    <button class="step-btn" id="tab2" onclick="goStep(2)"><span class="num">2</span>الميدان والموضوع</button>
+    <button class="step-btn" id="tab3" onclick="goStep(3)"><span class="num">3</span>أسلوب الدرس</button>
+    <button class="step-btn" id="tab4" onclick="goStep(4)"><span class="num">4</span>البروبمت الجاهز</button>
+  </div>
+
+  <!-- ═══════════ STEP 1 ═══════════ -->
+  <div class="panel active" id="p1">
+    <div class="grid2">
+      <div>
+        <div class="card">
+          <div class="card-head"><div class="chip chip-g">🎓</div> اختر الطور الدراسي</div>
+          <div class="card-body">
+            <div class="level-cards">
+              <div class="lcard sel" id="lc-moy" onclick="setTawr('متوسط')">
+                <div class="lc-icon">🏫</div>
+                <div class="lc-label">التعليم المتوسط</div>
+              </div>
+              <div class="lcard" id="lc-sec" onclick="setTawr('ثانوي')">
+                <div class="lc-icon">🏛️</div>
+                <div class="lc-label">التعليم الثانوي</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="chip chip-b">📅</div> اختر السنة الدراسية</div>
+          <div class="card-body">
+            <div class="pills" id="years-pills"></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-head"><div class="chip chip-gold">⚙️</div> معلومات الفصل والحصة</div>
+          <div class="card-body">
+            <div class="field">
+              <label>الفصل الدراسي</label>
+              <div class="pills">
+                <span class="pill on" data-g="fasl" data-v="الفصل الأول">الفصل الأول</span>
+                <span class="pill" data-g="fasl" data-v="الفصل الثاني">الفصل الثاني</span>
+                <span class="pill" data-g="fasl" data-v="الفصل الثالث">الفصل الثالث</span>
+              </div>
+            </div>
+            <div class="field" style="margin-top:.8rem">
+              <label>نوع الحصة</label>
+              <div class="pills">
+                <span class="pill on" data-g="hissa" data-v="أعمال مطبقة (تطبيقي)">🖥️ تطبيقي</span>
+                <span class="pill" data-g="hissa" data-v="درس نظري">📖 نظري</span>
+                <span class="pill" data-g="hissa" data-v="تقييم وتصحيح">📝 تقييم</span>
+                <span class="pill" data-g="hissa" data-v="مراجعة وعلاج">🔄 مراجعة</span>
+              </div>
+            </div>
+            <div class="field" style="margin-top:.8rem">
+              <label>مدة الحصة (دقيقة)</label>
+              <div class="pills">
+                <span class="pill" data-g="duree" data-v="45">45 د</span>
+                <span class="pill on" data-g="duree" data-v="60">60 د</span>
+                <span class="pill" data-g="duree" data-v="90">90 د</span>
+                <span class="pill" data-g="duree" data-v="120">120 د</span>
+              </div>
+            </div>
+            <div class="field" style="margin-top:.8rem">
+              <label>الشعبة / الجذع (للثانوي)</label>
+              <div class="pills" id="shuba-pills">
+                <span class="pill on" data-g="shuba" data-v="جذع مشترك علوم وتكنولوجيا">علوم وتكنو</span>
+                <span class="pill" data-g="shuba" data-v="جذع مشترك آداب">آداب</span>
+                <span class="pill" data-g="shuba" data-v="جميع الشعب">الكل</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-primary" onclick="goStep(2)">التالي: الميدان والموضوع ←</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ STEP 2 ═══════════ -->
+  <div class="panel" id="p2">
+    <div class="card">
+      <div class="card-head"><div class="chip chip-g">📚</div> اختر الميدان التعلمي</div>
+      <div class="card-body">
+        <div class="pills" id="midans-pills"></div>
+      </div>
+    </div>
+
+    <div class="card" id="topics-card">
+      <div class="card-head"><div class="chip chip-b">📌</div> اختر الموضوع / المقطع التعلمي</div>
+      <div class="card-body">
+        <div class="topic-grid" id="topics-grid"></div>
+        <div class="comp-box" id="comp-box" style="display:none">
+          <div class="comp-label">الكفاءة المستهدفة</div>
+          <div class="comp-text" id="comp-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="chip chip-gold">✏️</div> تعلمات المقطع والأهداف</div>
+      <div class="card-body">
+        <div class="field">
+          <label>التعلمات المستهدفة في هذه الحصة (من المنهاج أو أضف)</label>
+          <textarea id="taallum" rows="4" placeholder="ستُملأ تلقائياً عند اختيار الموضوع، ويمكنك التعديل..."></textarea>
+        </div>
+        <div class="field">
+          <label>المكتسبات القبلية للتلاميذ</label>
+          <input type="text" id="muktasabat" placeholder="مثال: التعامل الأساسي مع الحاسوب، مفاهيم الملف والمجلد..."/>
+        </div>
+        <div class="field">
+          <label>الأدوات والبرامج المستخدمة في الحصة</label>
+          <div class="pills" id="tools-pills">
+            <span class="pill" data-g="tools" data-v="Word/Writer" data-m="true">Word/Writer</span>
+            <span class="pill" data-g="tools" data-v="Excel/Calc" data-m="true">Excel/Calc</span>
+            <span class="pill" data-g="tools" data-v="PowerPoint/Impress" data-m="true">PowerPoint/Impress</span>
+            <span class="pill" data-g="tools" data-v="Scratch" data-m="true">Scratch</span>
+            <span class="pill" data-g="tools" data-v="Algobox/LARP" data-m="true">Algobox/LARP</span>
+            <span class="pill" data-g="tools" data-v="متصفح الأنترنت" data-m="true">متصفح</span>
+            <span class="pill" data-g="tools" data-v="برنامج محاكاة" data-m="true">محاكاة</span>
+            <span class="pill" data-g="tools" data-v="Bloc-notes/Notepad" data-m="true">Notepad</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="goStep(1)">→ السابق</button>
+      <button class="btn btn-primary" onclick="goStep(3)">التالي: أسلوب الدرس ←</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ STEP 3 ═══════════ -->
+  <div class="panel" id="p3">
+    <div class="grid2">
+      <div>
+        <div class="card">
+          <div class="card-head"><div class="chip chip-b">🎯</div> أسلوب التدريس</div>
+          <div class="card-body">
+            <div class="field">
+              <label>دور الذكاء الاصطناعي في الحصة</label>
+              <select id="ai-role">
+                <option value="معلم يشرح الدرس خطوة بخطوة">🎓 معلم يشرح خطوة بخطوة</option>
+                <option value="مساعد يجيب على أسئلة التلاميذ">💬 مساعد يجيب على أسئلة التلاميذ</option>
+                <option value="موجه يطرح أسئلة سقراطية لدفع التفكير">🤔 موجه بأسئلة سقراطية</option>
+                <option value="مقيّم يصحح أعمال التلاميذ ويقدم تغذية راجعة">✅ مقيّم يصحح الأعمال</option>
+                <option value="منشّط يقترح أنشطة عملية متنوعة">🎮 منشّط بأنشطة عملية</
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درس تجميع الحاسوب - السنة الأولى ثانوي</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://cdn.fontsource.org/fonts/noto-kufi-arabic/css.css" rel="stylesheet">
+<style>
+  * { font-family: 'Noto Kufi Arabic', sans-serif; }
+  body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); min-height: 100vh; }
+  .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+  .gradient-text { background: linear-gradient(135deg, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .card-hover { transition: all 0.3s ease; }
+  .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(59,130,246,0.3); }
+  .tab-active { background: linear-gradient(135deg, #3b82f6, #10b981); color: white; }
+  .fade-in { animation: fadeIn 0.5s ease-in; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .pulse-dot { animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+  .component-img { transition: transform 0.3s ease; }
+  .component-img:hover { transform: scale(1.05); }
+  .quiz-option { cursor: pointer; transition: all 0.2s; }
+  .quiz-option:hover { background: rgba(59,130,246,0.2); }
+  .quiz-correct { background: rgba(16,185,129,0.3) !important; border-color: #10b981 !important; }
+  .quiz-wrong { background: rgba(239,68,68,0.3) !important; border-color: #ef4444 !important; }
+  .step-number { background: linear-gradient(135deg, #3b82f6, #10b981); }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0f172a; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #3b82f6, #10b981); border-radius: 5px; }
+</style>
+</head>
+<body class="text-white">
+
+<!-- الهيدر -->
+<header class="relative overflow-hidden py-12 px-6">
+  <div class="absolute inset-0 opacity-20">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500 rounded-full filter blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-green-500 rounded-full filter blur-3xl"></div>
+  </div>
+  <div class="max-w-7xl mx-auto relative">
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-green-500 flex items-center justify-center text-3xl">🖥️</div>
+      <div>
+        <p class="text-blue-300 text-sm">الجمهورية الجزائرية الديمقراطية الشعبية - وزارة التربية الوطنية</p>
+        <h1 class="text-3xl md:text-5xl font-bold gradient-text">تجميع الحاسوب</h1>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8">
+      <div class="glass rounded-xl p-4 text-center">
+        <div class="text-blue-300 text-xs">الطور</div>
+        <div class="font-bold">ثانوي</div>
+      </div>
+      <div class="glass rounded-xl p-4 text-center">
+        <div class="text-blue-300 text-xs">السنة</div>
+        <div class="font-bold">الأولى ثانوي</div>
+      </div>
+      <div class="glass rounded-xl p-4 text-center">
+        <div class="text-blue-300 text-xs">الجذع المشترك</div>
+        <div class="font-bold">علوم وتكنولوجيا</div>
+      </div>
+      <div class="glass rounded-xl p-4 text-center">
+        <div class="text-blue-300 text-xs">المدة</div>
+        <div class="font-bold">60 دقيقة</div>
+      </div>
+    </div>
+    <div class="mt-4 glass rounded-xl p-4 flex flex-wrap gap-4 text-sm">
+      <span>🏫 <span class="text-blue-300">المؤسسة:</span> ثانوية الشهيد سعيداني محمد - قسنطينة</span>
+      <span>📚 <span class="text-blue-300">الميدان:</span> بيئة التعامل مع الحاسوب</span>
+      <span>🎯 <span class="text-blue-300">النوع:</span> درس نظري - الفصل الأول</span>
+    </div>
+  </div>
+</header>
+
+<!-- التنقل -->
+<nav class="sticky top-0 z-50 glass border-t border-b border-white/10 px-4 py-3">
+  <div class="max-w-7xl mx-auto flex gap-2 overflow-x-auto">
+    <button onclick="showSection('intro')" class="tab-btn tab-active px-4 py-2 rounded-lg whitespace-nowrap text-sm font-bold" data-tab="intro">🎯 الكفاءة</button>
+    <button onclick="showSection('review')" class="tab-btn px-4 py-2 rounded-lg whitespace-nowrap text-sm font-bold" data-tab="review">📝 مراجعة</button>
+    <button onclick="showSection('problem')" class="tab-btn px-4 py-2 rounded-lg whitespace-nowrap text-sm font-bold" data-tab="problem">❓ الإشكالية</button>
+    <button onclick="showSection('components')" class="tab-btn px-4 py-2 rounded-lg whitespace-nowrap text-sm font-bold" data-tab="components">🔧 المكونات</button>
+    <button onclick="showSection('assembly')" class="tab-btn px-4 py-2 rounded-lg whitespace-nowrap text-sm font-bold" data-tab="assembly">️ التجميع</button>
+    <button onclick="showSection('activity')" class="tab-btn px-4 py-2 rounded-lg whitespace-nowrap text-sm font-bold" data-tab="activity"> نشاط تطبيقي</button>
+    <button onclick="showSection('quiz')" class="tab-btn px-4 py-2 rounded-lg whitespace-nowrap text-sm font-bold" data-tab="quiz">✅ تقويم</button>
+    <button onclick="showSection('integration')" class="tab-btn px-4 py-2 rounded-lg whitespace-nowrap text-sm font-bold" data-tab="integration">🎓 وضعية إدماجية</button>
+    <button onclick="showSection('summary')" class="tab-btn px-4 py-2 rounded-lg whitespace-nowrap text-sm font-bold" data-tab="summary">📋 ملخص وواجب</button>
+  </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-4 py-8">
+
+<!-- الكفاءة المستهدفة -->
+<section id="intro" class="section fade-in">
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h2 class="text-2xl md:text-3xl font-bold gradient-text mb-6">🎯 الكفاءة المستهدفة</h2>
+    <div class="bg-gradient-to-r from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30">
+      <p class="text-xl md:text-2xl leading-loose">
+        يتعلم التلميذ <span class="text-green-400 font-bold">مراحل تركيب الحاسوب</span>، ويتعرف على مكوناته المادية (Hardware) الأساسية، وكيفية تجميعها بطريقة صحيحة وآمنة.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6 mb-6">
+    <div class="glass rounded-2xl p-6">
+      <h3 class="text-xl font-bold text-blue-400 mb-4">📚 التعلمات المستهدفة</h3>
+      <ul class="space-y-3">
+        <li class="flex items-start gap-3"><span class="text-green-400 mt-1">✓</span> مفهوم الحاسوب ومكوناته الأساسية</li>
+        <li class="flex items-start gap-3"><span class="text-green-400 mt-1">✓</span> وحدات الإدخال والإخراج</li>
+        <li class="flex items-start gap-3"><span class="text-green-400 mt-1">✓</span> وحدة المعالجة المركزية ووحدة التخزين</li>
+        <li class="flex items-start gap-3"><span class="text-green-400 mt-1">✓</span> تمثيل المعلومات في الحاسوب (نظام ثنائي)</li>
+        <li class="flex items-start gap-3"><span class="text-green-400 mt-1">✓</span> استخدام برمجية محاكاة لتركيب الحاسوب</li>
+      </ul>
+    </div>
+    <div class="glass rounded-2xl p-6">
+      <h3 class="text-xl font-bold text-green-400 mb-4">🛠️ الأدوات والبرامج</h3>
+      <div class="space-y-3">
+        <div class="bg-white/5 rounded-xl p-4 flex items-center gap-3">
+          <span class="text-3xl">💻</span>
+          <div>
+            <div class="font-bold">برنامج محاكاة</div>
+            <div class="text-sm text-gray-400">PC Building Simulator / Virtual Lab</div>
+          </div>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 flex items-center gap-3">
+          <span class="text-3xl">️</span>
+          <div>
+            <div class="font-bold">حاسب آلي</div>
+            <div class="text-sm text-gray-400">للعرض والتطبيق العملي</div>
+          </div>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 flex items-center gap-3">
+          <span class="text-3xl">📽️</span>
+          <div>
+            <div class="font-bold">جهاز عرض (Video Projector)</div>
+            <div class="text-sm text-gray-400">لعرض الشرائح والصور</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass rounded-2xl p-6">
+    <h3 class="text-xl font-bold text-yellow-400 mb-4">⏱️ التدرج الزمني للحصة (60 دقيقة)</h3>
+    <div class="space-y-2">
+      <div class="flex items-center gap-3">
+        <div class="w-24 text-sm text-blue-300">0-3 د</div>
+        <div class="flex-1 bg-white/5 rounded-lg p-3">مراجعة المكتسبات القبلية</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-24 text-sm text-blue-300">3-8 د</div>
+        <div class="flex-1 bg-white/5 rounded-lg p-3">وضعية الانطلاق والإشكالية</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-24 text-sm text-blue-300">8-30 د</div>
+        <div class="flex-1 bg-white/5 rounded-lg p-3">بناء المفاهيم: مكونات الحاسوب</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-24 text-sm text-blue-300">30-45 د</div>
+        <div class="flex-1 bg-white/5 rounded-lg p-3">مراحل التجميع + نشاط تطبيقي</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-24 text-sm text-blue-300">45-55 د</div>
+        <div class="flex-1 bg-white/5 rounded-lg p-3">تقويم مرحلي + وضعية إدماجية</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-24 text-sm text-blue-300">55-60 د</div>
+        <div class="flex-1 bg-white/5 rounded-lg p-3">ملخص وواجب منزلي</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- مراجعة المكتسبات القبلية -->
+<section id="review" class="section hidden fade-in">
+  <div class="glass rounded-3xl p-8">
+    <h2 class="text-2xl md:text-3xl font-bold gradient-text mb-6">📝 مراجعة المكتسبات القبلية (3 دقائق)</h2>
+    <p class="text-gray-300 mb-6">قبل أن نبدأ درسنا، دعونا نتذكر ما تعلمناه سابقاً:</p>
+    
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-2xl p-6 border border-blue-500/30">
+        <div class="text-4xl mb-3"></div>
+        <h3 class="font-bold text-lg mb-2">ما هو الحاسوب؟</h3>
+        <p class="text-gray-300 text-sm">جهاز إلكتروني قادر على استقبال البيانات ومعالجتها وتخزينها وإخراج النتائج وفق تعليمات محددة (برامج).</p>
+      </div>
+      <div class="bg-gradient-to-br from-green-500/20 to-green-600/10 rounded-2xl p-6 border border-green-500/30">
+        <div class="text-4xl mb-3">⚙️</div>
+        <h3 class="font-bold text-lg mb-2">ممّ يتكون الحاسوب؟</h3>
+        <p class="text-gray-300 text-sm">يتكون من جزأين أساسيين: <span class="text-green-400">العتاد (Hardware)</span> و<span class="text-blue-400">البرمجيات (Software)</span>.</p>
+      </div>
+      <div class="bg-gradient-to-br from-purple-500/20 to-purple-600/10 rounded-2xl p-6 border border-purple-500/30">
+        <div class="text-4xl mb-3">🔢</div>
+        <h3 class="font-bold text-lg mb-2">كيف يمثل الحاسوب المعلومات؟</h3>
+        <p class="text-gray-300 text-sm">يستعمل النظام الثنائي (Binary): <span class="text-purple-400 font-bold">0 و 1</span> (Bit)، و 8 بت = 1 بايت (Byte).</p>
+      </div>
+      <div class="bg-gradient-to-br from-yellow-500/20 to-yellow-600/10 rounded-2xl p-6 border border-yellow-500/30">
+        <div class="text-4xl mb-3">🖱️</div>
+        <h3 class="font-bold text-lg mb-2">ما هي وحدات الإدخال والإخراج؟</h3>
+        <p class="text-gray-300 text-sm">الإدخال: لوحة المفاتيح، الفأرة... الإخراج: الشاشة، الطابعة... وبعضها ثنائي الاتجاه.</p>
+      </div>
+    </div>
+
+    <div class="mt-6 bg-blue-500/10 border border-blue-500/30 rounded-2xl p-4">
+      <p class="text-blue-300">💡 <span class="font-bold">ملاحظة للأستاذ:</span> يُحدَّد مستوى المكتسبات القبلية حسب وضعية الفوج، ويمكن طرح أسئلة شفهية سريعة للتأكد من الاستيعاب.</p>
+    </div>
+  </div>
+</section>
+
+<!-- الإشكالية -->
+<section id="problem" class="section hidden fade-in">
+  <div class="glass rounded-3xl p-8">
+    <h2 class="text-2xl md:text-3xl font-bold gradient-text mb-6">❓ وضعية الانطلاق / الإشكالية</h2>
+    
+    <div class="bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-2xl p-6 border border-orange-500/30 mb-6">
+      <div class="flex items-start gap-4">
+        <div class="text-5xl"></div>
+        <div>
+          <h3 class="text-xl font-bold text-orange-400 mb-3">وضعية مشكلة:</h3>
+          <p class="text-lg leading-loose">
+            اشترى <span class="text-yellow-400 font-bold">الأخ كريم</span> قطع حاسوب جديدة من المحل، وعاد إلى المنزل ليجدها مبعثرة في علبتها. طلب منك مساعدته في <span class="text-green-400 font-bold">تجميع الحاسوب</span> وتشغيله.
+          </p>
+          <p class="text-lg leading-loose mt-3">
+            <span class="text-red-400 font-bold">السؤال:</span> ما هي القطع التي تراها؟ وبأي ترتيب يجب تركيبها؟ وما الاحتياطات الواجب اتخاذها؟
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="glass rounded-xl p-5 text-center">
+        <div class="text-4xl mb-3">🎯</div>
+        <h4 class="font-bold mb-2">الهدف</h4>
+        <p class="text-sm text-gray-300">التعرف على مكونات الحاسوب وترتيب تركيبها</p>
+      </div>
+      <div class="glass rounded-xl p-5 text-center">
+        <div class="text-4xl mb-3">🧠</div>
+        <h4 class="font-bold mb-2">المهارة</h4>
+        <p class="text-sm text-gray-300">القدرة على التجميع المنطقي للقطع</p>
+      </div>
+      <div class="glass rounded-xl p-5 text-center">
+        <div class="text-4xl mb-3">⚠️</div>
+        <h4 class="font-bold mb-2">السلامة</h4>
+        <p class="text-sm text-gray-300">احترام قواعد السلامة الكهربائية</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- المكونات -->
+<section id="components" class="section hidden fade-in">
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h2 class="text-2xl md:text-3xl font-bold gradient-text mb-4">🔧 مكونات الحاسوب الأساسية</h2>
+    <p class="text-gray-300 mb-6">يتكون الحاسوب من عدة مكونات مادية (Hardware) تعمل معاً لمعالجة البيانات. دعونا نتعرف عليها واحدة تلو الأخرى:</p>
+  </div>
+
+  <!-- وحدات الإدخال والإخراج -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h3 class="text-2xl font-bold text-blue-400 mb-6">🖱️ وحدات الإدخال والإخراج (Périphériques)</h3>
+    <img src="https://image.qwenlm.ai/public_source/0955cad8-4427-4d62-b4df-0498dd15b4c7/1d259dd7c-13b8-468e-8e28-fa2bef7f140c.png" alt="وحدات الإدخال والإخراج" class="w-full rounded-2xl mb-6 component-img">
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-blue-500/10 rounded-xl p-5 border border-blue-500/30">
+        <h4 class="font-bold text-blue-400 mb-3">📥 وحدات الإدخال (Entrée)</h4>
+        <ul class="space-y-2 text-sm">
+          <li>• لوحة المفاتيح (Clavier)</li>
+          <li>• الفأرة (Souris)</li>
+          <li>• الماسح الضوئي (Scanner)</li>
+          <li>• الميكروفون (Microphone)</li>
+          <li>• الكاميرا (Webcam)</li>
+        </ul>
+      </div>
+      <div class="bg-green-500/10 rounded-xl p-5 border border-green-500/30">
+        <h4 class="font-bold text-green-400 mb-3">📤 وحدات الإخراج (Sortie)</h4>
+        <ul class="space-y-2 text-sm">
+          <li>• الشاشة (Écran / Moniteur)</li>
+          <li>• الطابعة (Imprimante)</li>
+          <li>• السماعات (Haut-parleurs)</li>
+          <li>• جهاز العرض (Projecteur)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- الصندوق -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h3 class="text-2xl font-bold text-purple-400 mb-6">📦 1. صندوق الحاسوب (Boîtier / Case)</h3>
+    <div class="grid md:grid-cols-2 gap-6 items-center">
+      <img src="https://image.qwenlm.ai/public_source/0955cad8-4427-4d62-b4df-0498dd15b4c7/1f85b55df-e2ba-490b-a225-b2b6d0821375.png" alt="صندوق الحاسوب" class="w-full rounded-2xl component-img">
+      <div>
+        <p class="text-gray-300 mb-4 leading-loose">هو الهيكل الخارجي الذي يحتوي ويحمي جميع المكونات الداخلية للحاسوب. يأتي بأحجام مختلفة (Tower, Mini Tower, Micro ATX).</p>
+        <div class="space-y-2 text-sm">
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-purple-400 font-bold">الوظيفة:</span> حماية المكونات + تنظيم التهوية</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-purple-400 font-bold">المعايير:</span> ATX, Micro-ATX, Mini-ITX</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-purple-400 font-bold">يحتوي على:</span> أزرار التشغيل، منافذ USB أمامية</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مزود الطاقة -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h3 class="text-2xl font-bold text-yellow-400 mb-6">⚡ 2. مزود الطاقة (Alimentation / PSU)</h3>
+    <div class="grid md:grid-cols-2 gap-6 items-center">
+      <div>
+        <p class="text-gray-300 mb-4 leading-loose">يقوم بتحويل التيار الكهربائي المتردد (AC 220V) إلى تيار مستمر (DC) بجهد منخفض (12V, 5V, 3.3V) لتغذية جميع المكونات.</p>
+        <div class="space-y-2 text-sm">
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-yellow-400 font-bold">الوظيفة:</span> تزويد الحاسوب بالطاقة الكهربائية المستقرة</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-yellow-400 font-bold">القدرة:</span> تقاس بالواط (Watt) - مثلاً 500W, 650W</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-yellow-400 font-bold">الكابلات:</span> 24-pin للوحة الأم، 4/8-pin للمعالج، SATA للأقراص</div>
+        </div>
+      </div>
+      <img src="https://image.qwenlm.ai/public_source/0955cad8-4427-4d62-b4df-0498dd15b4c7/12c7315f5-3c90-4ead-9f6e-b356f56c0225.png" alt="مزود الطاقة" class="w-full rounded-2xl component-img">
+    </div>
+  </div>
+
+  <!-- اللوحة الأم -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h3 class="text-2xl font-bold text-green-400 mb-6">🟢 3. اللوحة الأم (Carte Mère / Motherboard)</h3>
+    <div class="grid md:grid-cols-2 gap-6 items-center">
+      <img src="https://image.qwenlm.ai/public_source/0955cad8-4427-4d62-b4df-0498dd15b4c7/13a1f091f-6a84-42e6-8482-a2824084556a.png" alt="اللوحة الأم" class="w-full rounded-2xl component-img">
+      <div>
+        <p class="text-gray-300 mb-4 leading-loose">هي اللوحة الإلكترونية الرئيسية التي تربط جميع مكونات الحاسوب معاً وتسمح بالتواصل بينها. تحتوي على مقبس المعالج، فتحات الذاكرة، ومنافذ التوسعة.</p>
+        <div class="space-y-2 text-sm">
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-green-400 font-bold">CPU Socket:</span> مقبس تركيب المعالج (LGA / PGA)</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-green-400 font-bold">RAM Slots:</span> فتحات تركيب الذاكرة العشوائية</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-green-400 font-bold">PCIe Slots:</span> منافذ تركيب كرت الشاشة والتوسعة</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-green-400 font-bold">SATA Ports:</span> منافذ توصيل الأقراص الصلبة</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-green-400 font-bold">Chipset:</span> شريحة التحكم في تدفق البيانات</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- المعالج -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h3 class="text-2xl font-bold text-red-400 mb-6">🧠 4. وحدة المعالجة المركزية (Processeur / CPU)</h3>
+    <div class="grid md:grid-cols-2 gap-6 items-center">
+      <div>
+        <p class="text-gray-300 mb-4 leading-loose">هو "عقل" الحاسوب، يقوم بتنفيذ جميع العمليات الحسابية والمنطقية. تقاس سرعته بالـ GHz وعدد أنويته (Cores).</p>
+        <div class="space-y-2 text-sm">
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-red-400 font-bold">الوظيفة:</span> معالجة البيانات وتنفيذ التعليمات</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-red-400 font-bold">الشركات:</span> Intel (Core i3/i5/i7/i9) - AMD (Ryzen)</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-red-400 font-bold">السرعة:</span> تقاس بالـ GHz (مثلاً 3.6 GHz)</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-red-400 font-bold">الأنوية:</span> Dual Core, Quad Core, Octa Core...</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-red-400 font-bold">⚠️ تنبيه:</span> يجب وضع معجون حراري (Pâte thermique) قبل تركيب المروحة</div>
+        </div>
+      </div>
+      <img src="https://image.qwenlm.ai/public_source/0955cad8-4427-4d62-b4df-0498dd15b4c7/137fee1d6-6da1-428a-b05c-ae767ebe1a81.png" alt="المعالج" class="w-full rounded-2xl component-img">
+    </div>
+  </div>
+
+  <!-- الذاكرة RAM -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h3 class="text-2xl font-bold text-cyan-400 mb-6">💾 5. الذاكرة العشوائية (Mémoire Vive / RAM)</h3>
+    <div class="grid md:grid-cols-2 gap-6 items-center">
+      <img src="https://image.qwenlm.ai/public_source/0955cad8-4427-4d62-b4df-0498dd15b4c7/1bb3235fe-7afe-4f0a-b34f-e421581873d3.png" alt="ذاكرة RAM" class="w-full rounded-2xl component-img">
+      <div>
+        <p class="text-gray-300 mb-4 leading-loose">ذاكرة مؤقتة وسريعة جداً، تخزن البيانات والبرامج أثناء عمل الحاسوب. تُفقد محتوياتها عند إطفاء الجهاز (Volatile).</p>
+        <div class="space-y-2 text-sm">
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-cyan-400 font-bold">الوظيفة:</span> تخزين مؤقت للبيانات قيد المعالجة</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-cyan-400 font-bold">الأنواع:</span> DDR3, DDR4, DDR5</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-cyan-400 font-bold">السعة:</span> 4GB, 8GB, 16GB, 32GB...</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-cyan-400 font-bold">السرعة:</span> تقاس بالـ MHz (مثلاً 3200 MHz)</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-cyan-400 font-bold">خاصية:</span> متطايرة (تُمحى عند انقطاع الكهرباء)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- القرص الصلب -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h3 class="text-2xl font-bold text-indigo-400 mb-6"> 6. وحدة التخزين (Disque Dur / Storage)</h3>
+    <div class="grid md:grid-cols-2 gap-6 items-center">
+      <div>
+        <p class="text-gray-300 mb-4 leading-loose">وحدة التخزين الدائمة التي تحفظ نظام التشغيل والبرامج والملفات حتى بعد إطفاء الحاسوب. نوعان رئيسيان: HDD و SSD.</p>
+        <div class="space-y-2 text-sm">
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-indigo-400 font-bold">HDD:</span> قرص صلب ميكانيكي - أبطأ وأرخص</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-indigo-400 font-bold">SSD:</span> قرص حالت صلبة - أسرع بكثير</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-indigo-400 font-bold">السعة:</span> 256GB, 500GB, 1TB, 2TB...</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-indigo-400 font-bold">الواجهة:</span> SATA أو NVMe (M.2)</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-indigo-400 font-bold">خاصية:</span> غير متطايرة (تحتفظ بالبيانات)</div>
+        </div>
+      </div>
+      <img src="https://image.qwenlm.ai/public_source/0955cad8-4427-4d62-b4df-0498dd15b4c7/16299f0ee-7350-4159-b205-d5bac2cbd06b.png" alt="القرص الصلب" class="w-full rounded-2xl component-img">
+    </div>
+  </div>
+
+  <!-- كرت الشاشة -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h3 class="text-2xl font-bold text-pink-400 mb-6">🎮 7. كرت الشاشة (Carte Graphique / GPU)</h3>
+    <div class="grid md:grid-cols-2 gap-6 items-center">
+      <img src="https://image.qwenlm.ai/public_source/0955cad8-4427-4d62-b4df-0498dd15b4c7/1233f583c-c27f-4a90-9018-6a992bb03d82.png" alt="كرت الشاشة" class="w-full rounded-2xl component-img">
+      <div>
+        <p class="text-gray-300 mb-4 leading-loose">معالج رسومي متخصص في معالجة الصور والفيديو والألعاب. يمكن أن يكون مدمجاً في المعالج أو منفصلاً (Dedicated).</p>
+        <div class="space-y-2 text-sm">
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-pink-400 font-bold">الوظيفة:</span> معالجة وعرض الصور على الشاشة</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-pink-400 font-bold">الشركات:</span> NVIDIA (GeForce), AMD (Radeon)</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-pink-400 font-bold">الذاكرة:</span> VRAM (مثلاً 8GB GDDR6)</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-pink-400 font-bold">المنافذ:</span> HDMI, DisplayPort, DVI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مروحة التبريد -->
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h3 class="text-2xl font-bold text-teal-400 mb-6">🌀 8. نظام التبريد (Système de Refroidissement)</h3>
+    <div class="grid md:grid-cols-2 gap-6 items-center">
+      <div>
+        <p class="text-gray-300 mb-4 leading-loose">يحمي المعالج من ارتفاع الحرارة. يتكون من مشتت حراري (Heatsink) ومروحة (Fan). بعض الأنظمة تستخدم التبريد المائي (Water Cooling).</p>
+        <div class="space-y-2 text-sm">
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-teal-400 font-bold">المشتت الحراري:</span> مصنوع من الألمنيوم/النحاس</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-teal-400 font-bold">المروحة:</span> تطرد الهواء الساخن</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-teal-400 font-bold">المعجون الحراري:</span> يحسن نقل الحرارة</div>
+          <div class="bg-white/5 rounded-lg p-3"><span class="text-teal-400 font-bold">⚠️ ضروري:</span> بدونه يحترق المعالج!</div>
+        </div>
+      </div>
+      <img src="https://image.qwenlm.ai/public_source/0955cad8-4427-4d62-b4df-0498dd15b4c7/10ab538c5-7524-4000-abb1-695f942611e4.png" alt="نظام التبريد" class="w-full rounded-2xl component-img">
+    </div>
+  </div>
+
+  <!-- جدول المقارنة -->
+  <div class="glass rounded-3xl p-8">
+    <h3 class="text-2xl font-bold text-amber-400 mb-6">📊 جدول مقارنة الذاكرة RAM والقرص الصلب</h3>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-gradient-to-r from-blue-500/30 to-green-500/30">
+            <th class="p-3 text-right">المعيار</th>
+            <th class="p-3 text-right">RAM (ذاكرة عشوائية)</th>
+            <th class="p-3 text-right">HDD/SSD (قرص تخزين)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-white/10">
+            <td class="p-3 font-bold">السرعة</td>
+            <td class="p-3 text-green-400">سريعة جداً</td>
+            <td class="p-3 text-yellow-400">أبطأ (HDD) / متوسطة (SSD)</td>
+          </tr>
+          <tr class="border-b border-white/10">
+            <td class="p-3 font-bold">التطاير</td>
+            <td class="p-3 text-red-400">متطايرة (تُمحى)</td>
+            <td class="p-3 text-green-400">دائمة (تحتفظ)</td>
+          </tr>
+          <tr class="border-b border-white/10">
+            <td class="p-3 font-bold">السعة</td>
+            <td class="p-3">4GB - 64GB</td>
+            <td class="p-3">256GB - 4TB+</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-bold">الدور</td>
+            <td class="p-3">تخزين مؤقت أثناء العمل</td>
+            <td class="p-3">تخزين دائم للبيانات</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- مراحل التجميع -->
+<section id="assembly" class="section hidden fade-in">
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h2 class="text-2xl md:text-3xl font-bold gradient-text mb-4">🛠️ مراحل تجميع الحاسوب</h2>
+    <p class="text-gray-300 mb-6">إليك الصورة العامة لمكونات الحاسوب قبل التجميع:</p>
+    <img src="https://image.qwenlm.ai/public_source/0955cad8-4427-4d62-b4df-0498dd15b4c7/1dbfac6ad-4b87-4768-a9df-e8694bbbcea9.png" alt="مراحل التجميع" class="w-full rounded-2xl component-img mb-6">
+    
+    <div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-4 mb-6">
+      <p class="text-red-300">️ <span class="font-bold">قواعد السلامة قبل البدء:</span></p>
+      <ul class="mt-2 space-y-1 text-sm text-gray-300">
+        <li>• افصل التيار الكهربائي تماماً</li>
+        <li>• استخدم سوار مضاد للكهرباء الساكنة (Anti-static wrist strap)</li>
+        <li>• اعمل على سطح نظيف وجاف</li>
+        <li>• لا تلمس الدوائر الإلكترونية بأصابعك مباشرة</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="space-y-4">
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="flex items-start gap-4">
+        <div class="step-number w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">1</div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold text-blue-400 mb-2">تجهيز اللوحة الأم خارج الصندوق</h3>
+          <p class="text-gray-300 text-sm leading-loose">ضع اللوحة الأم على علبتها الكرتونية (لا تضعها على سطح معدني!). ابدأ بتركيب المعالج في مقبسه (CPU Socket) مع مراعاة العلامة مثلثة التوجيه. ثم أضف المعجون الحراري.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="flex items-start gap-4">
+        <div class="step-number w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">2</div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold text-green-400 mb-2">تركيب الذاكرة RAM</h3>
+          <p class="text-gray-300 text-sm leading-loose">اضغط على مشابك فتحات RAM، ثم أدخل وحدات الذاكرة بشكل عمودي مع الضغط حتى تسمع صوت "Click". راعِ فتحات Dual Channel (عادة الفتحة 2 و 4).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="flex items-start gap-4">
+        <div class="step-number w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">3</div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold text-yellow-400 mb-2">تركيب مروحة المعالج (CPU Cooler)</h3>
+          <p class="text-gray-300 text-sm leading-loose">ثبت المشتت الحراري فوق المعالج، ثم وصّل كابل المروحة بمنفذ CPU_FAN في اللوحة الأم. تأكد من ثباتها جيداً.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="flex items-start gap-4">
+        <div class="step-number w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">4</div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold text-purple-400 mb-2">تثبيت مزود الطاقة (PSU) في الصندوق</h3>
+          <p class="text-gray-300 text-sm leading-loose">أدخل مزود الطاقة في المكان المخصص في الصندوق وثبته بالبراغي. وجّه المروحة نحو الأسفل أو الخلف حسب تصميم الصندوق.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="flex items-start gap-4">
+        <div class="step-number w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">5</div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold text-pink-400 mb-2">تثبيت اللوحة الأم في الصندوق</h3>
+          <p class="text-gray-300 text-sm leading-loose">ثبّت لوحة I/O Shield في الفتحة الخلفية للصندوق، ثم ضع اللوحة الأم فوق الأعمدة النحاسية (Standoffs) وثبتها بالبراغي.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="flex items-start gap-4">
+        <div class="step-number w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">6</div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold text-cyan-400 mb-2">تثبيت الأقراص (SSD/HDD)</h3>
+          <p class="text-gray-300 text-sm leading-loose">ثبّت الأقراص في أماكنها المخصصة (Bay) باستخدام البراغي أو نظام Tool-less. وصّل كابلات SATA والطاقة.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="flex items-start gap-4">
+        <div class="step-number w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">7</div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold text-red-400 mb-2">تركيب كرت الشاشة (GPU)</h3>
+          <p class="text-gray-300 text-sm leading-loose">أزل الغطاء المعدني من فتحة PCIe x16 في الصندوق، ثم أدخل كرت الشاشة واضغط حتى يثبت. ثبته بالبرغي ووصّل كابلات الطاقة PCIe إن لزم.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="flex items-start gap-4">
+        <div class="step-number w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">8</div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold text-amber-400 mb-2">توصيل الكابلات</h3>
+          <p class="text-gray-300 text-sm leading-loose">وصّل: كابل 24-pin للوحة الأم، كابل 4/8-pin CPU، كابلات SATA، كابلات اللوحة الأمامية (Power SW, Reset, LED)، وكابلات USB الأمامية.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="flex items-start gap-4">
+        <div class="step-number w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">9</div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold text-emerald-400 mb-2">الترتيب النهائي وإغلاق الصندوق</h3>
+          <p class="text-gray-300 text-sm leading-loose">رتّب الكابلات باستخدام روابط الكابلات (Cable ties) لتحسين تدفق الهواء. أغلق الغطاء الجانبي للصندوق.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="flex items-start gap-4">
+        <div class="step-number w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">10</div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold text-indigo-400 mb-2">التشغيل الأول وتثبيت نظام التشغيل</h3>
+          <p class="text-gray-300 text-sm leading-loose">وصّل الشاشة ولوحة المفاتيح والفأرة. شغّل الحاسوب وادخل إلى BIOS للتحقق من التعرف على جميع القطع. ثم ثبّت نظام التشغيل (Windows/Linux) من USB.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- نشاط تطبيقي -->
+<section id="activity" class="section hidden fade-in">
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h2 class="text-2xl md:text-3xl font-bold gradient-text mb-4">💻 نشاط تطبيقي باستخدام برنامج المحاكاة</h2>
+    <p class="text-gray-300 mb-6">سنستخدم برنامج محاكاة لتركيب الحاسوب (PC Building Simulator) لتطبيق ما تعلمناه بشكل عملي.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6 mb-6">
+    <div class="glass rounded-2xl p-6">
+      <h3 class="text-xl font-bold text-blue-400 mb-4">🎯 النشاط 1: التعرف على القطع</h3>
+      <p class="text-gray-300 text-sm mb-4">افتح برنامج المحاكاة، واستعرض المخزن (Store). حدد كل قطعة واذكر وظيفتها.</p>
+      <div class="space-y-2 text-sm">
+        <div class="bg-white/5 rounded-lg p-3">✓ حدد معالج Intel Core i5</div>
+        <div class="bg-white/5 rounded-lg p-3">✓ حدد لوحة أم B550</div>
+        <div class="bg-white/5 rounded-lg p-3">✓ حدد ذاكرة DDR4 16GB</div>
+        <div class="bg-white/5 rounded-lg p-3">✓ حدد SSD 512GB</div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6">
+      <h3 class="text-xl font-bold text-green-400 mb-4">🔧 النشاط 2: التجميع الافتراضي</h3>
+      <p class="text-gray-300 text-sm mb-4">اتبع مراحل التجميع التي تعلمناها في البرنامج:</p>
+      <div class="space-y-2 text-sm">
+        <div class="bg-white/5 rounded-lg p-3">1️⃣ ابدأ بالصندوق الفارغ</div>
+        <div class="bg-white/5 rounded-lg p-3">2️⃣ ثبّت مزود الطاقة</div>
+        <div class="bg-white/5 rounded-lg p-3">3️⃣ جهّز اللوحة الأم (CPU + RAM)</div>
+        <div class="bg-white/5 rounded-lg p-3">4️⃣ ثبّت اللوحة في الصندوق</div>
+        <div class="bg-white/5 rounded-lg p-3">5️⃣ أضف الأقراص وكرت الشاشة</div>
+        <div class="bg-white/5 rounded-lg p-3">6️⃣ وصّل الكابلات</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass rounded-2xl p-6 mb-6">
+    <h3 class="text-xl font-bold text-yellow-400 mb-4">📝 النشاط 3: تمرين من الكتاب المدرسي</h3>
+    <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4">
+      <p class="text-sm leading-loose mb-3"><span class="font-bold">التمرين:</span> رتّب مراحل تجميع الحاسوب التالية حسب التسلسل الصحيح:</p>
+      <ol class="space-y-2 text-sm list-decimal list-inside text-gray-300">
+        <li>توصيل كابل الطاقة للوحة الأم (24-pin)</li>
+        <li>تثبيت المعالج في مقبسه على اللوحة الأم</li>
+        <li>إغلاق الصندوق وتوصيل peripherals</li>
+        <li>تثبيت مزود الطاقة في الصندوق</li>
+        <li>تركيب الذاكرة RAM</li>
+        <li>تثبيت اللوحة الأم في الصندوق</li>
+      </ol>
+      <button onclick="toggleAnswer('answer1')" class="mt-4 bg-yellow-500/20 hover:bg-yellow-500/30 px-4 py-2 rounded-lg text-sm font-bold">️ إظهار الحل</button>
+      <div id="answer1" class="hidden mt-3 bg-green-500/10 border border-green-500/30 rounded-lg p-3 text-sm">
+        <p class="font-bold text-green-400 mb-2">الترتيب الصحيح:</p>
+        <p>2 → 5 → 4 → 6 → 1 → 3</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass rounded-2xl p-6">
+    <h3 class="text-xl font-bold text-purple-400 mb-4">🔗 ربط بالمواد الأخرى</h3>
+    <div class="grid md:grid-cols-3 gap-3">
+      <div class="bg-purple-500/10 rounded-xl p-4">
+        <div class="text-2xl mb-2">️</div>
+        <h4 class="font-bold text-sm mb-1">الفيزياء</h4>
+        <p class="text-xs text-gray-300">التيار الكهربائي، المقاومة، القدرة (P=UI)</p>
+      </div>
+      <div class="bg-blue-500/10 rounded-xl p-4">
+        <div class="text-2xl mb-2">🔢</div>
+        <h4 class="font-bold text-sm mb-1">الرياضيات</h4>
+        <p class="text-xs text-gray-300">النظام الثنائي، التحويلات بين الأسس</p>
+      </div>
+      <div class="bg-green-500/10 rounded-xl p-4">
+        <div class="text-2xl mb-2">🇧</div>
+        <h4 class="font-bold text-sm mb-1">اللغة الإنجليزية</h4>
+        <p class="text-xs text-gray-300">المصطلحات التقنية بالإنجليزية</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- التقويم -->
+<section id="quiz" class="section hidden fade-in">
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h2 class="text-2xl md:text-3xl font-bold gradient-text mb-4">✅ التقويم المرحلي</h2>
+    <p class="text-gray-300 mb-6">اختبر فهمك للدرس من خلال الأسئلة التالية:</p>
+  </div>
+
+  <div class="space-y-6">
+    <!-- سؤال 1 -->
+    <div class="glass rounded-2xl p-6">
+      <h3 class="font-bold text-lg mb-4"><span class="text-blue-400">السؤال 1:</span> ما هو الدور الرئيسي لوحدة المعالجة المركزية (CPU)؟</h3>
+      <div class="space-y-2" id="q1">
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q1', false)">أ) تخزين البيانات بشكل دائم</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q1', true)">ب) معالجة البيانات وتنفيذ التعليمات</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q1', false)">ج) عرض الصور على الشاشة</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q1', false)">د) تزويد الحاسوب بالطاقة</div>
+      </div>
+    </div>
+
+    <!-- سؤال 2 -->
+    <div class="glass rounded-2xl p-6">
+      <h3 class="font-bold text-lg mb-4"><span class="text-blue-400">السؤال 2:</span> أي من الذاكرات التالية تُعتبر متطايرة (تفقد بياناتها عند انقطاع الكهرباء)؟</h3>
+      <div class="space-y-2" id="q2">
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q2', false)">أ) القرص الصلب HDD</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q2', false)">ب) القرص SSD</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q2', true)">ج) الذاكرة العشوائية RAM</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q2', false)">د) الفلاش USB</div>
+      </div>
+    </div>
+
+    <!-- سؤال 3 -->
+    <div class="glass rounded-2xl p-6">
+      <h3 class="font-bold text-lg mb-4"><span class="text-blue-400">السؤال 3:</span> ما هي الوحدة التي تُقاس بها سرعة المعالج؟</h3>
+      <div class="space-y-2" id="q3">
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q3', false)">أ) البايت (Byte)</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q3', true)">ب) الجيجاهرتز (GHz)</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q3', false)">ج) الواط (Watt)</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q3', false)">د) البكسل (Pixel)</div>
+      </div>
+    </div>
+
+    <!-- سؤال 4 -->
+    <div class="glass rounded-2xl p-6">
+      <h3 class="font-bold text-lg mb-4"><span class="text-blue-400">السؤال 4:</span> رتّب مراحل التجميع الصحيحة:</h3>
+      <div class="space-y-2" id="q4">
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q4', false)">أ) PSU → GPU → CPU → RAM</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q4', true)">ب) CPU على اللوحة → RAM → PSU في الصندوق → اللوحة في الصندوق</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q4', false)">ج) GPU → CPU → PSU → RAM</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q4', false)">د) RAM → GPU → CPU → PSU</div>
+      </div>
+    </div>
+
+    <!-- سؤال 5 -->
+    <div class="glass rounded-2xl p-6">
+      <h3 class="font-bold text-lg mb-4"><span class="text-blue-400">السؤال 5:</span> ما الفرق الأساسي بين HDD و SSD؟</h3>
+      <div class="space-y-2" id="q5">
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q5', false)">أ) HDD أسرع من SSD</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q5', false)">ب) لا يوجد فرق</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q5', true)">ج) SSD أسرع لأنه لا يحتوي على أجزاء متحركة</div>
+        <div class="quiz-option border border-white/10 rounded-lg p-3" onclick="checkAnswer(this, 'q5', false)">د) HDD يحتوي على ذاكرة Flash</div>
+      </div>
+    </div>
+
+    <!-- نتيجة -->
+    <div class="glass rounded-2xl p-6 text-center">
+      <div class="text-5xl mb-3">🏆</div>
+      <h3 class="text-xl font-bold mb-2">نتيجة التقويم</h3>
+      <p class="text-gray-300 mb-4">عدد الإجابات الصحيحة: <span id="score" class="text-2xl font-bold text-green-400">0</span> / 5</p>
+      <button onclick="resetQuiz()" class="bg-gradient-to-r from-blue-500 to-green-500 px-6 py-3 rounded-xl font-bold">🔄 إعادة التقويم</button>
+    </div>
+  </div>
+</section>
+
+<!-- وضعية إدماجية -->
+<section id="integration" class="section hidden fade-in">
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h2 class="text-2xl md:text-3xl font-bold gradient-text mb-4">🎓 الوضعية الإدماجية الختامية</h2>
+  </div>
+
+  <div class="bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-2xl p-6 border border-indigo-500/30 mb-6">
+    <div class="flex items-start gap-4">
+      <div class="text-5xl">📋</div>
+      <div class="flex-1">
+        <h3 class="text-xl font-bold text-indigo-400 mb-3">وضعية إدماجية:</h3>
+        <p class="text-gray-200 leading-loose mb-4">
+          طلب منك <span class="text-yellow-400 font-bold">أستاذك</span> إعداد <span class="text-green-400 font-bold">فاتورة تقديرية</span> لتجميع حاسوب مكتبي (PC Bureau) لاستعماله في قاعة الإعلام الآلي بالمؤسسة، بميزانية لا تتجاوز <span class="text-red-400 font-bold">120,000 دج</span>.
+        </p>
+        <p class="text-gray-200 leading-loose">
+          <span class="text-blue-400 font-bold">المطلوب:</span>
+        </p>
+        <ol class="mt-2 space-y-2 text-gray-200 list-decimal list-inside">
+          <li>حدد المكونات الأساسية التي ستختارها (CPU, RAM, Storage, PSU, Boîtier...).</li>
+          <li>علّل اختيارك لكل قطعة (لماذا هذه القطعة بالذات؟).</li>
+          <li>احترم التوافق بين القطع (Compatibility).</li>
+          <li>قدّم ترتيباً منطقياً لتركيبها.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass rounded-2xl p-6 mb-6">
+    <h3 class="text-xl font-bold text-amber-400 mb-4">💡 نموذج إجابة مقترح:</h3>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-gradient-to-r from-amber-500/30 to-orange-500/30">
+            <th class="p-3 text-right">المكون</th>
+            <th class="p-3 text-right">الاختيار المقترح</th>
+            <th class="p-3 text-right">التعليل</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-white/10">
+            <td class="p-3 font-bold">CPU</td>
+            <td class="p-3">Intel Core i5-12400</td>
+            <td class="p-3 text-gray-300">أداء جيد للسعر، 6 أنوية</td>
+          </tr>
+          <tr class="border-b border-white/10">
+            <td class="p-3 font-bold">Carte Mère</td>
+            <td class="p-3">B660 Micro-ATX</td>
+            <td class="p-3 text-gray-300">متوافقة مع المعالج، سعر معقول</td>
+          </tr>
+          <tr class="border-b border-white/10">
+            <td class="p-3 font-bold">RAM</td>
+            <td class="p-3">16GB DDR4 3200MHz</td>
+            <td class="p-3 text-gray-300">سعة كافية للعمل المكتبي</td>
+          </tr>
+          <tr class="border-b border-white/10">
+            <td class="p-3 font-bold">Stockage</td>
+            <td class="p-3">SSD 512GB NVMe</td>
+            <td class="p-3 text-gray-300">سرعة عالية في الإقلاع</td>
+          </tr>
+          <tr class="border-b border-white/10">
+            <td class="p-3 font-bold">Alimentation</td>
+            <td class="p-3">500W 80+ Bronze</td>
+            <td class="p-3 text-gray-300">كفاءة جيدة، كافية للاحتياجات</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-bold">Boîtier</td>
+            <td class="p-3">Mid-Tower ATX</td>
+            <td class="p-3 text-gray-300">مساحة كافية للتهوية</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="glass rounded-2xl p-6">
+    <h3 class="text-xl font-bold text-green-400 mb-4">🎯 معايير التقويم:</h3>
+    <div class="grid md:grid-cols-2 gap-3">
+      <div class="bg-white/5 rounded-lg p-3">✓ صحة اختيار المكونات (3 نقاط)</div>
+      <div class="bg-white/5 rounded-lg p-3">✓ التعليل المنطقي (3 نقاط)</div>
+      <div class="bg-white/5 rounded-lg p-3">✓ التوافق بين القطع (3 نقاط)</div>
+      <div class="bg-white/5 rounded-lg p-3">✓ ترتيب التركيب (3 نقاط)</div>
+      <div class="bg-white/5 rounded-lg p-3">✓ احترام الميزانية (4 نقاط)</div>
+      <div class="bg-white/5 rounded-lg p-3">✓ جودة العرض والتنظيم (4 نقاط)</div>
+    </div>
+    <p class="mt-4 text-center text-yellow-400 font-bold">المجموع: 20 نقطة</p>
+  </div>
+</section>
+
+<!-- الملخص والواجب -->
+<section id="summary" class="section hidden fade-in">
+  <div class="glass rounded-3xl p-8 mb-6">
+    <h2 class="text-2xl md:text-3xl font-bold gradient-text mb-4">📋 الملخص النهائي للحصة</h2>
+  </div>
+
+  <div class="bg-gradient-to-r from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30 mb-6">
+    <h3 class="text-xl font-bold text-blue-400 mb-4">📌 ما تعلمناه اليوم:</h3>
+    <ul class="space-y-3 text-gray-200">
+      <li class="flex items-start gap-3"><span class="text-green-400 text-xl">✓</span> الحاسوب يتكون من مكونات مادية (Hardware) وبرمجيات (Software).</li>
+      <li class="flex items-start gap-3"><span class="text-green-400 text-xl">✓</span> المكونات الأساسية: CPU, RAM, Carte Mère, Disque Dur, Alimentation, Boîtier, Carte Graphique.</li>
+      <li class="flex items-start gap-3"><span class="text-green-400 text-xl">✓</span> RAM ذاكرة متطايرة وسريعة، بينما القرص الصلب دائم التخزين.</li>
+      <li class="flex items-start gap-3"><span class="text-green-400 text-xl">✓</span> تجميع الحاسوب يتبع ترتيباً منطقياً: CPU → RAM → Cooler → PSU → Carte Mère → Disques → GPU → Câbles.</li>
+      <li class="flex items-start gap-3"><span class="text-green-400 text-xl">✓</span> يجب احترام قواعد السلامة الكهربائية ومكافحة الكهرباء الساكنة.</li>
+      <li class="flex items-start gap-3"><span class="text-green-400 text-xl">✓</span> التوافق بين القطع (Compatibility) شرط أساسي لنجاح التجميع.</li>
+    </ul>
+  </div>
+
+  <div class="glass rounded-2xl p-6 mb-6">
+    <h3 class="text-xl font-bold text-yellow-400 mb-4">🏠 الواجب المنزلي المقترح:</h3>
+    <div class="space-y-4">
+      <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4">
+        <p class="font-bold mb-2">📝 التمرين 1:</p>
+        <p class="text-sm text-gray-300">أنجز مخططاً وظيفياً يوضح تدفق البيانات بين مكونات الحاسوب (من الإدخال إلى المعالجة إلى التخزين إلى الإخراج).</p>
+      </div>
+      <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4">
+        <p class="font-bold mb-2">🔍 التمرين 2:</p>
+        <p class="text-sm text-gray-300">ابحث عن مواصفات حاسوبك الشخصي (أو حاسوب العائلة) واذكر نوع وسرعة المعالج، سعة RAM، ونوع القرص الصلب.</p>
+      </div>
+      <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4">
+        <p class="font-bold mb-2">💭 التمرين 3 (تفكير نقدي):</p>
+        <p class="text-sm text-gray-300">لماذا يُنصح بعدم لمس المكونات الإلكترونية بأصابعنا مباشرة؟ وما دور السوار المضاد للكهرباء الساكنة؟</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass rounded-2xl p-6">
+    <h3 class="text-xl font-bold text-purple-400 mb-4"> للحصة القادمة:</h3>
+    <p class="text-gray-300">سننتقل إلى دراسة <span class="text-green-400 font-bold">البرمجيات (Software)</span> وأنظمة التشغيل، وكيف تتفاعل مع العتاد الذي تعلمنا تجميعه اليوم.</p>
+    <div class="mt-4 p-4 bg-purple-500/10 rounded-xl border border-purple-500/30">
+      <p class="text-sm text-purple-300">💡 <span class="font-bold">تذكّر:</span> الحاسوب هو أداة رائعة، وفهم مكوناته يجعلك مستخدماً أكثر كفاءة وقدرة على حل المشاكل التقنية!</p>
+    </div>
+  </div>
+
+  <div class="mt-8 text-center">
+    <div class="inline-block glass rounded-2xl p-6">
+      <div class="text-5xl mb-3">🌟</div>
+      <p class="text-xl font-bold gradient-text">أحسنتم! انتهت الحصة بنجاح</p>
+      <p class="text-gray-400 text-sm mt-2">ثانوية الشهيد سعيداني محمد - قسنطينة</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="glass border-t border-white/10 py-6 px-4 mt-12">
+  <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+    <p>📚 درس تجميع الحاسوب - السنة الأولى ثانوي - جذع مشترك علوم وتكنولوجيا</p>
+    <p class="mt-1">🏫 ثانوية الشهيد سعيداني محمد - ولاية قسنطينة | وفق المنهاج الجزائري الرسمي</p>
+  </div>
+</footer>
+
+<script>
+  let score = 0;
+  let answered = {};
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    document.getElementById(id).classList.add('fade-in');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+    document.querySelector([data-tab="${id}"]).classList.add('tab-active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function checkAnswer(el, qid, correct) {
+    if (answered[qid]) return;
+    answered[qid] = true;
+    if (correct) {
+      el.classList.add('quiz-correct');
+      score++;
+    } else {
+      el.classList.add('quiz-wrong');
+      const parent = document.getElementById(qid);
+      parent.querySelectorAll('.quiz-option').forEach(opt => {
+        if (opt.onclick.toString().includes('true')) {
+          opt.classList.add('quiz-correct');
+        }
+      });
+    }
+    document.getElementById('score').textContent = score;
+  }
+
+  function resetQuiz() {
+    score = 0;
+    answered = {};
+    document.getElementById('score').textContent = '0';
+    document.querySelectorAll('.quiz-option').forEach(opt => {
+      opt.classList.remove('quiz-correct', 'quiz-wrong');
+    });
+  }
+
+  function toggleAnswer(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('hidden');
+  }
+</script>
+
+</body>
+</html>
